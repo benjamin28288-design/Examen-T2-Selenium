@@ -53,6 +53,33 @@ public class LoginSeleniumTest {
         System.out.println("Página: " + driver.getCurrentUrl());
     }
 
+
+    @Test
+    void escenario1_loginExitoso() throws InterruptedException {
+
+        driver.findElement(
+                org.openqa.selenium.By.id("username")
+        ).sendKeys("admin");
+
+        driver.findElement(
+                org.openqa.selenium.By.id("password")
+        ).sendKeys("12345");
+
+        driver.findElement(
+                org.openqa.selenium.By.id("loginBtn")
+        ).click();
+
+        String mensaje = driver.findElement(
+                org.openqa.selenium.By.id("mensaje")
+        ).getText();
+
+        assertEquals("Bienvenido, admin", mensaje);
+
+        System.out.println("Escenario 1: Login exitoso");
+
+        Thread.sleep(5000);
+    }
+
     @AfterEach
     void cerrarNavegador() {
         if (driver != null) {
