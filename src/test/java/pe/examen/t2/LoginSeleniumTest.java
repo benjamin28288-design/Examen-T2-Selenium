@@ -80,6 +80,32 @@ public class LoginSeleniumTest {
         Thread.sleep(5000);
     }
 
+    @Test
+    void escenario2_credencialesInvalidas() throws InterruptedException {
+
+        driver.findElement(
+                org.openqa.selenium.By.id("username")
+        ).sendKeys("usuarioincorrecto");
+
+        driver.findElement(
+                org.openqa.selenium.By.id("password")
+        ).sendKeys("claveincorrecta");
+
+        driver.findElement(
+                org.openqa.selenium.By.id("loginBtn")
+        ).click();
+
+        String mensaje = driver.findElement(
+                org.openqa.selenium.By.id("mensaje")
+        ).getText();
+
+        assertEquals("Credenciales inválidas", mensaje);
+
+        System.out.println("Escenario 2: Credenciales inválidas");
+
+        Thread.sleep(5000);
+    }
+
     @AfterEach
     void cerrarNavegador() {
         if (driver != null) {
