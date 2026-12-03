@@ -106,6 +106,30 @@ public class LoginSeleniumTest {
         Thread.sleep(5000);
     }
 
+
+    @Test
+    void escenario3_camposVacios() throws InterruptedException {
+
+        // No ingresar usuario ni contraseña
+
+        driver.findElement(
+                org.openqa.selenium.By.id("loginBtn")
+        ).click();
+
+        String mensaje = driver.findElement(
+                org.openqa.selenium.By.id("mensaje")
+        ).getText();
+
+        assertEquals(
+                "Todos los campos son obligatorios",
+                mensaje
+        );
+
+        System.out.println("Escenario 3: Campos vacíos");
+
+        Thread.sleep(5000);
+    }
+
     @AfterEach
     void cerrarNavegador() {
         if (driver != null) {
