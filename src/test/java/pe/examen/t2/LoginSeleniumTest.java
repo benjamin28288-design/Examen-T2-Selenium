@@ -45,7 +45,7 @@ public class LoginSeleniumTest {
     void verificarConfiguracionWebDriver() throws InterruptedException {
 
         // Espera fija de 10 segundos solicitada en la guía
-        Thread.sleep(10000);
+
 
         assertEquals("ACME Bank - Login", driver.getTitle());
 
@@ -77,7 +77,7 @@ public class LoginSeleniumTest {
 
         System.out.println("Escenario 1: Login exitoso");
 
-        Thread.sleep(5000);
+
     }
 
     @Test
@@ -103,7 +103,7 @@ public class LoginSeleniumTest {
 
         System.out.println("Escenario 2: Credenciales inválidas");
 
-        Thread.sleep(5000);
+
     }
 
 
@@ -127,7 +127,7 @@ public class LoginSeleniumTest {
 
         System.out.println("Escenario 3: Campos vacíos");
 
-        Thread.sleep(5000);
+
     }
 
     @AfterEach
